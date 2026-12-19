@@ -44,6 +44,11 @@ try {
   page.on('response', (r) => {
     if (!r.ok()) errors.push([r.status(), r.url()]);
   });
+  const waitForGuide = async (path) => {
+    await page.waitForURL(url + path);
+    // Angular updates the URL before rendering the new guide and its navigation.
+    await page.locator(`aside a[aria-current="page"][href="${path}"]`).waitFor();
+  };
   for (const [label, width, height] of [
     ['desktop', 1440, 1020],
     ['mobile', 390, 844],
@@ -76,7 +81,7 @@ try {
     await page.locator('dialog input').fill('PostgreSQL');
     await page.locator('.matches a').first().filter({ hasText: 'PostgreSQL' }).waitFor();
     await page.keyboard.press('Enter');
-    await page.waitForURL('**/docs/database');
+    await waitForGuide('/docs/database');
     const englishDI = 'DI (Dependency Injection)';
     const japaneseDI = 'DI（依存性注入）';
     assert.deepEqual((await page.locator('aside a').allInnerTexts()).slice(0, 3), [
@@ -86,7 +91,7 @@ try {
     ]);
     await page.locator('.language button').click();
     await page.getByRole('link', { name: '日本語' }).click();
-    await page.waitForURL('**/ja/docs/database');
+    await waitForGuide('/ja/docs/database');
     assert.equal(await page.locator('html').getAttribute('lang'), 'ja');
     await page.getByRole('button', { name: 'テーマ切り替え' }).click();
     await checkColors('toml', ['lit', 'fn']);
@@ -97,7 +102,7 @@ try {
     await page.getByRole('button', { name: 'テーマ切り替え' }).click();
     if (width < 720) await page.locator('.hamburger').click();
     await page.locator('nav').getByRole('link', { name: 'ドキュメント', exact: true }).click();
-    await page.waitForURL('**/ja/docs/start');
+    await waitForGuide('/ja/docs/start');
     assert.deepEqual((await page.locator('aside a').allInnerTexts()).slice(0, 3), [
       'はじめに',
       '言語の基本',
@@ -107,14 +112,15 @@ try {
     await fit();
     if (process.env.SHOTS) await page.screenshot({ path: join(process.env.SHOTS, label + 'docs.png') });
     await page.locator('.next').click();
-    await page.waitForURL('**/ja/docs/language');
+    await waitForGuide('/ja/docs/language');
     assert.equal(await page.locator('.next strong').innerText(), japaneseDI);
     assert.equal(await page.locator('.next').getAttribute('href'), '/ja/docs/di');
     const search = async (query, path, part = 'strong') => {
       await page.locator('.search').click();
       await page.locator('dialog input').fill(query);
       await page.locator(`.matches a[href="${path}"] ${part}`).click();
-      await page.waitForURL('**' + path);
+      if (path.includes('/docs/')) await waitForGuide(path);
+      else await page.waitForURL(url + path);
       await page.locator('dialog').waitFor({ state: 'hidden' });
     };
     await search('HTTP', '/ja/docs/http', 'small');
@@ -179,7 +185,7 @@ try {
       .waitFor();
     await fit();
     await page.goBack();
-    await page.waitForURL('**/ja/docs/di');
+    await waitForGuide('/ja/docs/di');
     await page.getByRole('heading', { name: japaneseDI, exact: true }).waitFor();
     await search('リリース', '/ja/releases');
     await page.getByRole('heading', { name: 'リリース', exact: true }).waitFor();
