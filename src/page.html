@@ -1,0 +1,249 @@
+<ng-template #brand>
+  <a class="brand" [href]="prefix || '/'" aria-label="Naxus">
+    <img src="/mark.svg" alt="" width="35" height="28" />
+    <svg aria-hidden="true" viewBox="0 0 99 26" fill="currentColor">
+      <path
+        fill-rule="evenodd"
+        d="M18.2 1.6H24V24.4H18.2V21.5C16.6 23.7 14 25 10.9 25 4.8 25 0 20.1 0 13S4.8 1 10.9 1C14 1 16.6 2.3 18.2 4.5ZM18.2 13C18.2 8.9 15.6 6.3 12.1 6.3S5.9 8.9 5.9 13 8.6 19.7 12.1 19.7 18.2 17.1 18.2 13Z"
+      />
+      <path
+        d="M26.4 1.6H33.4L39 9.1 44.6 1.6H51.4L42.5 12.8 51.8 24.4H44.7L38.9 16.6 33 24.4H26.1L35.4 12.9Z"
+      />
+      <path
+        d="M53.2 1.6H59.1V14.2C59.1 18 60.9 19.7 64 19.7S69.5 17.6 69.5 13.6V1.6H75.4V24.4H69.6V21.4C68.1 23.6 65.5 25 62.1 25 56.8 25 53.2 21.5 53.2 15.6Z"
+      />
+      <path
+        d="M78.7 21.1 81.5 17.3C83.7 19.1 86.5 20.4 89.4 20.4 91.6 20.4 92.8 19.5 92.8 18.1 92.8 14.3 79.5 16.8 79.5 8.3 79.5 3.9 83.3 1 88.7 1 92.2 1 95.3 2 97.9 3.9L95.3 7.9C93.2 6.5 90.8 5.6 88.6 5.6 86.4 5.6 85.2 6.4 85.2 7.7 85.2 11.3 98.5 9.2 98.5 17.5 98.5 22.2 94.6 25 89.1 25 84.9 25 81.3 23.6 78.7 21.1Z"
+      />
+    </svg>
+  </a>
+</ng-template>
+<header>
+  <div class="wrap topbar">
+    <ng-container *ngTemplateOutlet="brand" />
+    <nav [class.mobile]="panel() === 'menu'" aria-label="Main">
+      @for (link of nav; track link.href) {
+        <a
+          [href]="prefix + link.href"
+          [class.active]="
+            link.href === '/docs/start' ? path.includes('/docs/') : path.endsWith(link.href)
+          "
+          >{{ link.name }}</a
+        >
+      }
+    </nav>
+    <div class="actions">
+      <button class="search" (click)="open('search')" [attr.aria-label]="ja ? '検索' : 'Search'">
+        <nx-icon name="search" /><span>{{ ja ? '検索' : 'Search' }}</span
+        ><kbd>⌘ K</kbd>
+      </button>
+      <div class="language">
+        <button
+          (click)="open(panel() === 'language' ? null : 'language')"
+          [attr.aria-expanded]="panel() === 'language'"
+          aria-label="Language"
+        >
+          <nx-icon name="globe" />{{ ja ? 'JA' : 'EN' }}<nx-icon name="down" />
+        </button>
+        @if (panel() === 'language') {
+          <div class="dropdown">
+            <a [href]="localeUrl('en')" lang="en"
+              >English
+              @if (!ja) {
+                <nx-icon name="check" />
+              }
+            </a>
+            <a [href]="localeUrl('ja')" lang="ja"
+              >日本語
+              @if (ja) {
+                <nx-icon name="check" />
+              }
+            </a>
+          </div>
+        }
+      </div>
+      <button (click)="theme()" [attr.aria-label]="ja ? 'テーマ切り替え' : 'Toggle theme'">
+        <nx-icon [name]="light() ? 'moon' : 'sun'" />
+      </button>
+      <a class="gh" href="https://github.com/naxus-lang/naxus-compiler" aria-label="GitHub"
+        ><nx-icon name="github"
+      /></a>
+      <button class="hamburger" aria-label="Menu" (click)="open(panel() === 'menu' ? null : 'menu')">
+        <nx-icon [name]="panel() === 'menu' ? 'close' : 'menu'" />
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+  @if (home) {
+    <section class="hero wrap">
+      <div class="art" aria-hidden="true">
+        <div class="grid"></div>
+        <img alt="" src="/ribbon.svg" fetchpriority="high" width="690" height="555" />
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <div class="intro">
+        <a class="version" [href]="prefix + '/releases'"
+          ><b></b>v{{ version }} <span></span
+          >{{
+            published ? (ja ? 'リリース情報' : 'Release notes') : ja ? 'ローカル版' : 'Local preview'
+          }}
+          <nx-icon name="right"
+        /></a>
+        <h1>
+          @if (ja) {
+            ネイティブの速さ。<br /><em>馴染みのある構文。</em>
+          } @else {
+            Native speed.<br /><em>Familiar syntax.</em>
+          }
+        </h1>
+        <p>
+          {{
+            ja
+              ? 'Naxus は TypeScript に近い構文とコンパイル時 DI を備えたプログラミング言語です。LLVM でネイティブコードを生成します。'
+              : 'Naxus is a statically typed language with TypeScript-like syntax, compile-time dependency injection, and native compilation through LLVM.'
+          }}
+        </p>
+        <div class="cta">
+          <a class="primary" [href]="prefix + '/docs/start'"
+            >{{ ja ? '使ってみる' : 'Get started' }}<nx-icon name="arrow"
+          /></a>
+          <a class="secondary" [href]="prefix + '/docs/language'"
+            ><nx-icon name="book" />{{ ja ? 'ドキュメント' : 'Read the docs' }}</a
+          >
+        </div>
+      </div>
+    </section>
+  }
+  @if (page) {
+    <div class="wrap reading" [class.wide]="!path.includes('/docs/')">
+      @if (path.includes('/docs/')) {
+        <aside>
+          <h2>{{ ja ? 'ドキュメント' : 'Documentation' }}</h2>
+          @for (p of guides; track p.path) {
+            <a
+              [class.active]="p.path === path"
+              [attr.aria-current]="p.path === path ? 'page' : null"
+              [href]="p.path"
+              >{{ p.title }}</a
+            >
+          }
+        </aside>
+      }
+      <article>
+        <div class="crumb">
+          <a [href]="prefix || '/'">Naxus</a>
+          <nx-icon name="right" />
+          {{ path.includes('/docs/') ? (ja ? 'ガイド' : 'Guides') : page.title }}
+        </div>
+        <h1>{{ page.title }}</h1>
+        <p class="lead">{{ page.summary }}</p>
+        @if (page.slug === 'benchmarks') {
+          <nx-benchmarks [ja]="ja" />
+        }
+        <div class="prose" [innerHTML]="page.html"></div>
+        @if (next && path.includes('/docs/')) {
+          <a class="next" [href]="next.path"
+            >{{ ja ? '次へ' : 'Next' }} <strong>{{ next.title }}</strong><nx-icon name="arrow"
+          /></a>
+        }
+      </article>
+    </div>
+  }
+  @if (home || page?.slug === 'examples') {
+    <section class="wrap playground" [attr.aria-label]="ja ? 'コード例' : 'Code examples'">
+      <div class="example-head">
+        <div class="options">
+          @for (ex of samples; track ex.name; let i = $index) {
+            <button
+              [class.selected]="index() === i"
+              [attr.aria-pressed]="index() === i"
+              (click)="choose(i)"
+            >
+              <nx-icon [name]="ex.icon" />{{
+                ja
+                  ? [
+                      'Hello world',
+                      '依存性注入',
+                      'HTTP
+          API',
+                      '非同期',
+                      'テスト',
+                    ][i]
+                  : ex.name
+              }}
+            </button>
+          }
+        </div>
+        <button class="copy" (click)="copy(sample().text)" aria-label="Copy code">
+          <span aria-live="polite">{{ copyStatus() }}</span><nx-icon
+            [name]="copyStatus() ? 'check' : 'copy'"
+          />
+        </button>
+      </div>
+      <div class="split">
+        <div class="editor">
+          <div class="file"><img src="/mark.svg" alt="" width="16" />{{ sample().file }}</div>
+          <pre><code>@for(line of sample().lines; track $index; let n = $index){<span class="line"><small>{{n+1}}</small>@for(tok of line;track $index){<span [class]="tok.kind">{{tok.value}}</span>}</span>}</code></pre>
+        </div>
+        <div class="terminal">
+          <div class="file"><nx-icon name="terminal" />Terminal</div>
+          <pre><span>$</span> {{sample().command}}<br>{{sample().output}}</pre>
+          <p>{{ ja ? sample().ja : sample().en }}</p>
+          <a [href]="prefix + '/docs/' + sample().slug"
+            >{{ ja ? 'ガイドを読む' : 'View guide' }} <nx-icon name="arrow"
+          /></a>
+        </div>
+      </div>
+    </section>
+    <div class="wrap features">
+      @for (item of features; track item.href) {
+        <a [href]="prefix + item.href"
+          ><nx-icon [name]="item.icon" />
+          <h2>{{ item.title }} <nx-icon name="right" /></h2>
+          <p>{{ item.body }}</p></a
+        >
+      }
+    </div>
+  }
+</main>
+<footer>
+  <div class="wrap">
+    <ng-container *ngTemplateOutlet="brand" />
+    <a href="https://github.com/naxus-lang/naxus-compiler/blob/main/LICENSE">{{
+      ja ? 'ライセンス' : 'License'
+    }}</a>
+    <a href="https://github.com/naxus-lang/naxus-compiler/issues"
+      >{{ ja ? '問題を報告' : 'Report an issue' }} <nx-icon name="external"
+    /></a>
+    <a href="https://github.com/naxus-lang">GitHub <nx-icon name="external" /></a>
+  </div>
+</footer>
+<dialog
+  #searchBox
+  [attr.aria-label]="ja ? 'ドキュメントを検索' : 'Search docs'"
+  (click)="$event.target === searchBox && open(null)"
+>
+  <section>
+    <div class="query">
+      <nx-icon name="search" /><input
+        #q
+        type="search"
+        (input)="filter(q.value)"
+        (keydown.enter)="selectResult($event, results().at(0)?.path)"
+        [placeholder]="ja ? 'ドキュメントを検索' : 'Search documentation'"
+        autofocus
+      /><button (click)="open(null)">Esc</button>
+    </div>
+    <div class="matches">
+      @for (p of results(); track p.path) {
+        <a [href]="p.path" (click)="selectResult($event, p.path)"
+          ><strong>{{ p.title }}</strong
+          ><small>{{ p.summary }}</small></a
+        >
+      } @empty {
+        <p>{{ ja ? '一致するページがありません。' : 'No matching pages.' }}</p>
+      }
+    </div>
+  </section>
+</dialog>

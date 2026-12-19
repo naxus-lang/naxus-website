@@ -1,0 +1,47 @@
+@for (chart of charts(); track chart.id) {
+  <section class="chart {{ chart.id }}" [attr.aria-labelledby]="chart.id">
+    <div class="heading">
+      <h2 [id]="chart.id">{{ chart.title }}</h2>
+      <div class="sizes" role="group" [attr.aria-label]="ja() ? '測定規模' : 'Workload'">
+        @for (size of chart.sizes; track size; let i = $index) {
+          <button [attr.aria-pressed]="i === chart.size" (click)="select(chart.id, { size: i })">
+            {{ size }}
+          </button>
+        }
+      </div>
+    </div>
+    <div class="metrics" role="group" [attr.aria-label]="ja() ? '指標' : 'Metric'">
+      @for (metric of chart.metrics; track metric.label; let i = $index) {
+        <button [attr.aria-pressed]="i === chart.metric" (click)="select(chart.id, { metric: i })">
+          {{ metric.label }}
+        </button>
+      }
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="caption">
+        <span>{{ chart.note }}</span>
+        <span>{{
+          chart.higher
+            ? ja()
+              ? '多いほど良い'
+              : 'Higher is better'
+            : ja()
+              ? '小さいほど良い'
+              : 'Lower is better'
+        }}</span>
+      </div>
+      <ol [attr.aria-label]="chart.metrics[chart.metric].label + ' · ' + chart.sizes[chart.size]">
+        @for (row of chart.rows; track row.language) {
+          <li [class.naxus]="row.language === 'Naxus'">
+            <span>{{ row.language }}</span>
+            <span class="track" aria-hidden="true"><span [style.width.%]="row.width"></span></span>
+            <span class="value">{{ row.text }}</span>
+          </li>
+        }
+      </ol>
+    </div>
+    <a [href]="'/benchmarks/' + chart.id + '.csv'" download
+      >{{ chart.title }}{{ ja() ? 'の測定データ' : ' data' }} (CSV) ↓</a
+    >
+  </section>
+}

@@ -1,0 +1,137 @@
+:host {
+  display: block;
+}
+.chart {
+  margin-top: 52px;
+}
+.heading,
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+h2 {
+  font: 600 28px var(--sans);
+  margin: 0;
+  letter-spacing: -0.035em;
+}
+.sizes {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--stroke);
+  border-radius: 9px;
+  background: var(--panel);
+  button {
+    color: var(--body);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 13px;
+    border-radius: 6px;
+    &[aria-pressed='true'] {
+      background: var(--tint);
+      color: var(--accent);
+    }
+  }
+}
+.metrics {
+  display: flex;
+  gap: 28px;
+  margin-top: 12px;
+  border-bottom: 1px solid var(--stroke);
+  button {
+    font-size: 15px;
+    color: var(--body);
+    font-weight: 500;
+    padding: 14px 0;
+    border-bottom: 2px solid transparent;
+    &[aria-pressed='true'] {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+}
+button:hover {
+  color: var(--fg);
+}
+.caption {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 20px 0 12px;
+  gap: 6px;
+}
+ol {
+  padding: 0;
+  margin: 0;
+}
+li {
+  display: grid;
+  grid-template-columns: 96px 1fr 135px;
+  align-items: center;
+  gap: 12px;
+  min-height: 38px;
+  font: 500 16px var(--sans);
+}
+.track {
+  background: var(--bar);
+  &,
+  span {
+    display: block;
+    height: 11px;
+    border-radius: 3px;
+  }
+  span {
+    background: color-mix(in srgb, var(--muted) 80%, var(--end));
+  }
+}
+.value {
+  text-align: right;
+  font: 14px var(--mono);
+}
+.naxus {
+  color: var(--accent);
+  font-weight: 700;
+  .track span {
+    background: var(--accent);
+  }
+}
+a {
+  color: var(--accent);
+  margin-top: 16px;
+  font-size: 14px;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+@media (max-width: 600px) {
+  .chart {
+    margin-top: 36px;
+  }
+  h2 {
+    font-size: 24px;
+  }
+  .sizes button {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .metrics {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .metrics button {
+    font-size: clamp(12px, 3.6vw, 15px);
+  }
+  .caption {
+    font-size: 12px;
+  }
+  li {
+    font-size: 14px;
+    grid-template-columns: 74px 1fr 106px;
+    gap: 7px;
+    min-height: 34px;
+  }
+  .value {
+    font-size: 12px;
+  }
+}
