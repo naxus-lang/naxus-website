@@ -4,7 +4,7 @@ Naxus 公式サイトのソースです。Angular 22 で英語と日本語の全
 
 ## 開発
 
-Node.js 26 LTS と npm を使用します。検証に使うバージョンは [`.node-version`](.node-version) に固定し、GitHub Actions と Cloudflare Pages で共有します。mise を使う場合は `mise exec "node@$(cat .node-version)" -- node -v` で指定したバージョンを確認できます。
+Node.js 26 LTS と npm を使用します。検証に使うバージョンは [`.node-version`](.node-version) に固定し、GitHub Actions と Cloudflare Workers Builds で共有します。mise を使う場合は `mise exec "node@$(cat .node-version)" -- node -v` で指定したバージョンを確認できます。
 
 ```sh
 npm ci --ignore-scripts
@@ -32,6 +32,7 @@ CSV はダウンロード可能です。更新時は日英の測定条件、測�
 ```sh
 npm test
 npm run build
+npm run test:deploy
 ./node_modules/.bin/playwright install chromium
 npm run test:browser
 ```
@@ -44,7 +45,13 @@ npm run test:browser
 
 `content/site.json` に SDK と拡張の版を設定します。`published: false` の間はローカル検証用の mise コマンドを表示します。GitHub Releases の公開後、匿名で取得した実ファイルのチェックサムを照合し、`sha256` と `vsixSha256` に 64 桁の小文字の値を設定してから `published` を true にします。再度ビルドとテストを実行し、掲載する mise コマンドを新しい環境で検証します。
 
-Cloudflare Pages を使う場合のビルドコマンドは `npm run build`、出力は `dist/website/browser` です。GitHub Actions は検証のみを実行します。リリース作成、サイトのデプロイ、DNS の変更は行いません。
+## Cloudflare Workers へのデプロイ
+
+Workers Builds でこのリポジトリの `main` を本番ブランチに設定します。ルートディレクトリはリポジトリの直下、ビルドコマンドは `npm run build`、デプロイコマンドは `npx wrangler deploy` です。
+
+[`wrangler.jsonc`](wrangler.jsonc) で Worker 名、互換性日付、配信先の `dist/website/browser` を指定します。末尾のスラッシュを省いた URL で各ページの静的 HTML を配信します。既存のデプロイコマンドに `--assets ./dist/website/browser` が付いている場合も同じディレクトリを使用します。
+
+GitHub Actions は `npm run test:deploy` で Wrangler の設定を検証します。実際の配信は Cloudflare 側で行います。SDK のリリース作成や DNS の変更は含みません。
 
 ## ライセンス
 
