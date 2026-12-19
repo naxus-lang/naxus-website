@@ -4,7 +4,7 @@ Naxus 公式サイトのソースです。Angular 22 で英語と日本語の全
 
 ## 開発
 
-Node.js 24（検証版は `.node-version`）と npm を使用します。
+Node.js 26 LTS と npm を使用します。検証に使うバージョンは [`.node-version`](.node-version) に固定し、GitHub Actions と Cloudflare Pages で共有します。mise を使う場合は `mise exec "node@$(cat .node-version)" -- node -v` で指定したバージョンを確認できます。
 
 ```sh
 npm ci --ignore-scripts
