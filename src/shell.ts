@@ -102,21 +102,46 @@ export class Page {
         : 'Naxus — The Naxus programming language';
     this.doc.documentElement.lang = this.lang;
     inject(Title).setTitle(title);
-    inject(Meta).updateTag({
-      name: 'description',
-      content:
-        this.page?.summary ??
-        (this.ja
-          ? 'TypeScript に馴染みのある構文と LLVM によるネイティブコンパイル。'
-          : 'Naxus combines TypeScript-like syntax, compile-time dependency injection and native compilation through LLVM.'),
-    });
+    const origin = 'https://naxus-lang.org';
+    const description =
+      this.page?.summary ??
+      (this.ja
+        ? 'Naxus は TypeScript に近い構文とコンパイル時 DI を備えたプログラミング言語です。LLVM でネイティブコードを生成します。'
+        : 'Naxus combines TypeScript-like syntax, compile-time dependency injection and native compilation through LLVM.');
+    const image = `${origin}/naxus-${this.lang}.png`;
+    const imageAlt = this.ja
+      ? 'Naxus — ネイティブの速さ。馴染みのある構文。'
+      : 'Naxus — Native speed. Familiar syntax.';
+    const meta = inject(Meta);
+    const tags = {
+      description,
+      'og:type': 'website',
+      'og:site_name': 'Naxus',
+      'og:locale': this.ja ? 'ja_JP' : 'en_US',
+      'og:url': origin + this.localeUrl(this.lang),
+      'og:title': title,
+      'og:description': description,
+      'og:image': image,
+      'og:image:type': 'image/png',
+      'og:image:width': '1200',
+      'og:image:height': '630',
+      'og:image:alt': imageAlt,
+      'twitter:card': 'summary_large_image',
+      'twitter:title': title,
+      'twitter:description': description,
+      'twitter:image': image,
+      'twitter:image:alt': imageAlt,
+    };
+    for (const [key, content] of Object.entries(tags)) {
+      meta.updateTag(key.startsWith('og:') ? { property: key, content } : { name: key, content });
+    }
     for (const lang of ['en', 'ja'] as Locale[]) {
       const link =
         this.doc.head.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${lang}"]`) ??
         this.doc.createElement('link');
       link.rel = 'alternate';
       link.hreflang = lang;
-      link.href = 'https://naxus-lang.org' + this.localeUrl(lang);
+      link.href = origin + this.localeUrl(lang);
       this.doc.head.appendChild(link);
     }
     afterNextRender(() => {

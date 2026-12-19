@@ -18,6 +18,12 @@ npm start -- --host 127.0.0.1
 - `content/en` と `content/ja` で同名の Markdown を編集します。1 行目がタイトル、2 行目が概要、以降が本文です。コードブロックは両言語で一致させます。`nx`、`sh`、`toml` を指定すると、`src/highlight.ts` の規則でビルド時に色分けされます。
 - `tools/content.mjs` が本文と検索用データを生成します。`src/generated.ts` と `public/ribbon.svg` は生成物です。`public/mark.svg` と `tools/ribbon.mjs` の図案は仮案です。
 
+## リンクのプレビュー
+
+X カードと Open Graph のタグを各ページの静的 HTML に出力します。タイトルと概要はページごとに変わり、画像は英語版が `public/naxus-en.png`、日本語版が `public/naxus-ja.png` です。
+
+ロゴや見出しを変更した場合は、`npm run build` の後に `node tools/cards.mjs` でトップページから 1200 × 630 の画像を再生成します。日本語フォントのある環境で Chrome または Playwright の Chromium を使い、日英両方の PNG を確認してコミットしてください。配信時は再生成しません。
+
 ## 言語別ベンチマーク
 
 測定のコマンドと条件は `content/ja/benchmarks.md` にあります。サイトのビルド時に `tools/benchmarks.mjs` が次のデータを検査して、言語・規模・指標ごとの中央値を算出します。

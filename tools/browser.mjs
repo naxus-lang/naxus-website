@@ -20,6 +20,7 @@ const server = createServer(async (req, res) => {
           '.css': 'text/css',
           '.woff2': 'font/woff2',
           '.svg': 'image/svg+xml',
+          '.png': 'image/png',
           '.csv': 'text/csv',
         }[extname(file)] || 'application/octet-stream',
     });
@@ -48,6 +49,14 @@ try {
     await page.waitForURL(url + path);
     // Angular updates the URL before rendering the new guide and its navigation.
     await page.locator(`aside a[aria-current="page"][href="${path}"]`).waitFor();
+    assert.equal(
+      await page.locator('meta[property="og:url"]').getAttribute('content'),
+      'https://naxus-lang.org' + path,
+    );
+    assert.equal(
+      await page.locator('meta[name="twitter:title"]').getAttribute('content'),
+      await page.title(),
+    );
   };
   for (const [label, width, height] of [
     ['desktop', 1440, 1020],
