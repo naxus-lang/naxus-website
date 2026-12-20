@@ -662,6 +662,34 @@ article h1 {
   font-size: 14px;
   color: var(--fg);
 }
+.install-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  padding: 0 16px;
+  border: 1px solid var(--stroke);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  color: var(--body);
+  background: var(--bar);
+  font: 13px/2.4 var(--mono);
+}
+.install-bar button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  min-height: 44px;
+  font: 500 14px var(--sans);
+  color: var(--accent);
+}
+.install-bar + .prose pre:first-child {
+  margin-top: 0;
+  border-radius: 0 0 10px 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .prose a {
   display: inline;
   text-underline-offset: 3px;

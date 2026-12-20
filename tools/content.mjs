@@ -54,9 +54,7 @@ for (const lang of ['en', 'ja']) {
       .replaceAll(
         '[[help]]',
         site.published
-          ? lang === 'en'
-            ? 'Run in an activated mise shell.'
-            : 'mise を有効にしたシェルで実行してください。'
+          ? ''
           : lang === 'en'
             ? '**This build is not published.** Start in the local `out/dist` folder with the verified SDK and checksum. See the local build instructions below to create them.'
             : '**このビルドは未公開です。** 検証済みの SDK と SHA-256 ファイルのあるローカルの out/dist で実行します。作成方法は下記のローカルビルド手順を参照してください。',
@@ -69,18 +67,24 @@ for (const lang of ['en', 'ja']) {
     const [title, summary, ...body] = md.trim().split('\n');
     const html = renderMarkdown(body.join('\n'));
     if (/\[\[|\bundefined\b/.test(html)) throw Error(slug);
+    const installAt =
+      slug === 'start' && site.published
+        ? html.indexOf(renderMarkdown(['```sh', install, '```'].join('\n')))
+        : -1;
+    if (slug === 'start' && site.published && installAt < 0) throw Error('Missing SDK command');
     pages.push({
       slug,
       lang,
       title,
       summary,
       html,
+      installAt,
       path: prefix + (slugs.indexOf(slug) < 9 ? '/docs/' : '/') + slug,
     });
   }
 }
 writeFileSync(
   'src/generated.ts',
-  `// Generated from content/ by tools/content.mjs.\nexport const site = ${JSON.stringify(site)};\nexport const measurements = ${JSON.stringify(benchmarks())};\nexport const pages = ${JSON.stringify(pages)};\n`,
+  `// Generated from content/ by tools/content.mjs.\nexport const site = ${JSON.stringify(site)};\nexport const install = ${JSON.stringify(install)};\nexport const measurements = ${JSON.stringify(benchmarks())};\nexport const pages = ${JSON.stringify(pages)};\n`,
 );
 writeFileSync('public/ribbon.svg', ribbon());

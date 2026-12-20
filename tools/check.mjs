@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 const dist = 'dist/website/browser';
+const site = JSON.parse(readFileSync('content/site.json', 'utf8'));
 const pages = readdirSync(dist, { recursive: true }).filter((file) => file.endsWith('index.html'));
 assert.equal(pages.length, 26);
 const titles = new Set();
@@ -51,6 +52,28 @@ for (const file of pages) {
   }
 }
 console.log('26 prerendered pages, language tags, titles, social cards and local links OK');
+
+if (site.published) {
+  const repo = 'naxus-lang/naxus-compiler';
+  const tag = 'v' + site.version;
+  const releases = `https://github.com/${repo}/releases`;
+  const archive = `naxus-${site.version}-macos-arm64.tar.gz`;
+  for (const lang of ['', 'ja']) {
+    const page = (path) => readFileSync(join(dist, lang, path, 'index.html'), 'utf8');
+    const start = page('docs/start');
+    const command = start.match(/<pre[^>]*>[\s\S]*?<\/pre>/)?.[0].replace(/<[^>]+>/g, '');
+    assert(command?.includes(`github:${repo}[`), lang + ' mise backend');
+    assert(command.includes(`asset_pattern=${archive},checksum=sha256:${site.sha256}]@${site.version}`));
+    assert(start.includes(`href="${releases}/download/${tag}/naxus-${site.extension}.vsix"`));
+    assert(start.includes(site.vsixSha256));
+    assert(page('releases').includes(`href="${releases}/tag/${tag}"`));
+    assert.doesNotMatch(
+      page('') + start + page('releases'),
+      /Local preview|ローカル版|未公開|unpublished|file:\/\//,
+    );
+  }
+  console.log('Release links, SDK and VSIX checksums and mise instructions OK');
+}
 
 // Keep all notices inside the directory served by the static host.
 const notices = [

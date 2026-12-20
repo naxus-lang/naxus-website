@@ -7,7 +7,7 @@ You need [mise](https://mise.jdx.dev/) activated in your shell and Xcode Command
 
 [[help]]
 
-The command sets your **global** Naxus version. Keep the archive in place for future local installs.
+This command sets your **global** Naxus version. mise checks the SDK against the specified SHA-256 digest.
 
 ```sh
 [[install]]
@@ -31,7 +31,7 @@ Expect `Hello, Naxus!`. Edit `src/greeting-service.nx` to change the message. Ru
 
 ## Connect your editor
 
-In VS Code or Cursor, select **Extensions → Install from VSIX…** and choose the matching extension from the release or your local distribution folder.
+Save the VSIX file below. In VS Code or Cursor, open **Extensions → … → Install from VSIX…** and select the saved file. The extension uses the language server installed with the SDK.
 
 [[download]]
 

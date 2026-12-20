@@ -7,6 +7,7 @@ import { join, extname } from 'node:path';
 import assert from 'node:assert/strict';
 
 const directory = 'dist/website/browser';
+const site = JSON.parse(await readFile('content/site.json', 'utf8'));
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
   const file = join(directory, path, extname(path) ? '' : 'index.html');
@@ -82,6 +83,17 @@ try {
       );
       assert.equal(new Set(colors).size, classes.length, language);
     };
+    const checkInstall = async (label) => {
+      if (!site.published) return;
+      const block = page.locator('.prose pre').first();
+      const command = (await block.textContent()).trim();
+      assert(command.startsWith('mise use -g "github:naxus-lang/naxus-compiler['));
+      assert(command.endsWith(`checksum=sha256:${site.sha256}]@${site.version}"`));
+      assert(await block.evaluate((el) => el.scrollWidth <= el.clientWidth));
+      await page.getByRole('button', { name: label }).click();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), command);
+      await fit();
+    };
     await page.getByRole('button', { name: 'HTTP API', exact: true }).click();
     await page.locator('.editor').getByText('health-controller.nx', { exact: true }).waitFor();
     await page.locator('.copy').click();
@@ -112,6 +124,7 @@ try {
     if (width < 720) await page.locator('.hamburger').click();
     await page.locator('nav').getByRole('link', { name: 'ドキュメント', exact: true }).click();
     await waitForGuide('/ja/docs/start');
+    await checkInstall('コマンドをコピー');
     assert.deepEqual((await page.locator('aside a').allInnerTexts()).slice(0, 3), [
       'はじめに',
       '言語の基本',
@@ -201,6 +214,8 @@ try {
     assert.doesNotMatch(await page.locator('article').innerText(), /既知の制限|256 接続/);
     await page.goto(url + '/releases');
     assert.doesNotMatch(await page.locator('article').innerText(), /Known limitations|256 connections/);
+    await page.goto(url + '/docs/start', { waitUntil: 'networkidle' });
+    await checkInstall('Copy command');
     await page.goto(url + '/benchmarks', { waitUntil: 'networkidle' });
     await http.getByText('32 clients', { exact: true }).click();
     await http

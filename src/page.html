@@ -141,7 +141,21 @@
         @if (page.slug === 'benchmarks') {
           <nx-benchmarks [ja]="ja" />
         }
-        <div class="prose" [innerHTML]="page.html"></div>
+        @if (page.installAt >= 0) {
+          <div class="prose" [innerHTML]="page.html.slice(0, page.installAt)"></div>
+          <div class="install-bar">
+            <span>mise · v{{ version }}</span>
+            <button type="button" (click)="copy(install)">
+              <nx-icon name="copy" />
+              <span aria-live="polite">{{
+                copyStatus() || (ja ? 'コマンドをコピー' : 'Copy command')
+              }}</span>
+            </button>
+          </div>
+          <div class="prose" [innerHTML]="page.html.slice(page.installAt)"></div>
+        } @else {
+          <div class="prose" [innerHTML]="page.html"></div>
+        }
         @if (next && path.includes('/docs/')) {
           <a class="next" [href]="next.path"
             >{{ ja ? '次へ' : 'Next' }} <strong>{{ next.title }}</strong><nx-icon name="arrow"

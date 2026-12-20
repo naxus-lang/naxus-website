@@ -1,5 +1,7 @@
 {
   "version": "0.1.0-alpha.1",
   "extension": "0.1.0",
-  "published": false
+  "published": true,
+  "sha256": "2b3231fbf07c95f7dcb9b52fa2d0a6399595b33168bc0340ba09835c0d1993d7",
+  "vsixSha256": "246cbeb55ad3084bd941bece1dea7daf99ec6ccae26eefdf605d10138c97b694"
 }

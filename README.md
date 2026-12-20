@@ -51,6 +51,8 @@ npm run test:browser
 
 `content/site.json` に SDK と拡張の版を設定します。`published: false` の間はローカル検証用の mise コマンドを表示します。GitHub Releases の公開後、匿名で取得した実ファイルのチェックサムを照合し、`sha256` と `vsixSha256` に 64 桁の小文字の値を設定してから `published` を true にします。再度ビルドとテストを実行し、掲載する mise コマンドを新しい環境で検証します。
 
+配信後、mise と Xcode Command Line Tools を導入した Apple Silicon Mac で `npm run test:published` を実行します。本番の日英両ページのコマンドと VSIX リンクをローカルの版・チェックサムと照合し、一時 HOME 内で VSIX の検証と SDK の匿名インストールを行います。CLI・LSP・doctor と `test:sdk` が成功することを確認してください。公開前の CI ではこの試験を実行しません。
+
 ## Cloudflare Workers へのデプロイ
 
 Workers Builds でこのリポジトリの `main` を本番ブランチに設定します。ルートディレクトリはリポジトリの直下、ビルドコマンドは `npm run build`、デプロイコマンドは `npx wrangler deploy` です。

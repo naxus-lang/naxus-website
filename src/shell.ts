@@ -25,7 +25,7 @@ import { Benchmarks } from './benchmarks';
 import { Icon } from './icons';
 import { samples } from './samples';
 import { tokens } from './highlight';
-import { pages, site } from './generated';
+import { install, pages, site } from './generated';
 
 @Component({
   selector: 'nx-page',
@@ -81,6 +81,7 @@ export class Page {
     },
   ];
   readonly version = site.version;
+  readonly install = install;
   readonly published = site.published;
   readonly samples = samples;
   readonly panel = this.store.selectSignal(SiteState.panel);

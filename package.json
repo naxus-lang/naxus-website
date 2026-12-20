@@ -9,7 +9,8 @@
     "test": "node --test tools/*.test.mjs",
     "test:deploy": "wrangler deploy --dry-run",
     "test:browser": "node tools/browser.mjs",
-    "test:sdk": "node tools/sdk.mjs"
+    "test:sdk": "node tools/sdk.mjs",
+    "test:published": "node tools/published.mjs"
   },
   "dependencies": {
     "@angular/common": "22.3.4",
