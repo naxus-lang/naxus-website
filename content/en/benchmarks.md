@@ -24,10 +24,9 @@ Each language used the same generated four-way tree with one file per node. Each
 
 We used `naxus compile` to emit LLVM IR. Apple Clang 21.0.0 built the Naxus, C and C++23 executables with `-O2` except for the C++ HTTP server (`-O3`). The other toolchains were Rust 1.88.0 (`-O`), Go 1.26.12, .NET SDK 10.0.405 (Release), TypeScript 5.9.3 and Node.js 26.15.0.
 
-Follow the [benchmark setup instructions](https://github.com/naxus-lang/naxus-compiler/tree/main/benchmarks) and run these commands at the root of `naxus-compiler`.
+Follow the [benchmark setup instructions](https://github.com/naxus-lang/naxus-benchmarks) and run these commands from `naxus-benchmarks`, with `naxus-compiler` checked out alongside it.
 
 ```sh
-mise run build
 mise run perf-http-languages -- --out out/perf/http-site \
   --clients 32 128 --routes health --ms 1000 --runs 5 --stagger
 mise run perf-languages -- --sizes 100 1000 --runs 10

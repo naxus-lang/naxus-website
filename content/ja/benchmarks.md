@@ -24,10 +24,9 @@
 
 Naxus は `naxus compile` で LLVM IR を出力し、Apple Clang 21.0.0 で実行ファイルを生成しました。Naxus、C、C++23 の最適化は `-O2`、C++ の HTTP サーバーのみ `-O3` です。ほかに Rust 1.88.0（`-O`）、Go 1.26.12、.NET SDK 10.0.405（Release）、TypeScript 5.9.3 と Node.js 26.15.0 を使用しました。
 
-[ベンチマークのソースと手順](https://github.com/naxus-lang/naxus-compiler/tree/main/benchmarks)に沿って環境を準備し、`naxus-compiler` のルートで実行します。
+[ベンチマークのソースと手順](https://github.com/naxus-lang/naxus-benchmarks)に沿って環境を準備し、`naxus-compiler` と同じ階層にある `naxus-benchmarks` のルートで実行します。
 
 ```sh
-mise run build
 mise run perf-http-languages -- --out out/perf/http-site \
   --clients 32 128 --routes health --ms 1000 --runs 5 --stagger
 mise run perf-languages -- --sizes 100 1000 --runs 10
