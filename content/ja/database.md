@@ -3,7 +3,7 @@ HTTP アプリケーションで非同期 PostgreSQL 接続プールを使用し
 
 ## テスト DB を用意する
 
-libpq を導入し、PATH から `pg_config` を実行できるようにします。コンパイラの [web-pg サンプル](https://github.com/naxus-lang/naxus-compiler/tree/main/examples/web-pg) を使用します。`examples/web-pg` に次の `naxus.toml` を作成します。
+libpq を導入し、PATH から `pg_config` を実行できるようにします。コンパイラの [web-pg サンプル](https://github.com/naxus-lang/naxus/tree/main/compiler/examples/web-pg) を使用します。`examples/web-pg` に次の `naxus.toml` を作成します。
 
 ```toml
 name = "web-pg"

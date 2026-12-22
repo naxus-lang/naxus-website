@@ -87,8 +87,7 @@ try {
       if (!site.published) return;
       const block = page.locator('.prose pre').first();
       const command = (await block.textContent()).trim();
-      assert(command.startsWith('mise use -g "github:naxus-lang/naxus-compiler['));
-      assert(command.endsWith(`checksum=sha256:${site.sha256}]@${site.version}"`));
+      assert.equal(command, `mise use -g github:naxus-lang/naxus@${site.version}`);
       assert(await block.evaluate((el) => el.scrollWidth <= el.clientWidth));
       await page.getByRole('button', { name: label }).click();
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), command);

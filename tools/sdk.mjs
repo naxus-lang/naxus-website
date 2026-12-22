@@ -9,7 +9,7 @@ const root = mkdtempSync(join(tmpdir(), 'naxus-site-'));
 const run = (cwd, ...args) => execFileSync(sdk, args, { cwd, encoding: 'utf8', timeout: 60000 }).trim();
 try {
   const release = JSON.parse(readFileSync('content/site.json', 'utf8'));
-  assert.equal(run(root, '--version'), 'naxus ' + release.version);
+  assert.equal(run(root, '--version'), 'naxus ' + release.version + ' (self-hosted)');
   run(root, 'new', 'hello');
   run(root, 'new', 'my-api', '--template', 'http');
   const hello = join(root, 'hello'),

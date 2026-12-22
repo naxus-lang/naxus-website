@@ -5,7 +5,7 @@ import { ribbon } from './ribbon.mjs';
 
 const read = (path) => readFileSync(path, 'utf8');
 const site = JSON.parse(read('content/site.json'));
-const repo = 'naxus-lang/naxus-compiler';
+const repo = 'naxus-lang/naxus';
 if (!/^\d+\.\d+\.\d+-(alpha|preview)\.\d+$/.test(site.version)) throw Error('Invalid SDK version');
 if (!/^\d+\.\d+\.\d+$/.test(site.extension)) throw Error('Invalid extension version');
 const archive = `naxus-${site.version}-macos-arm64.tar.gz`;
@@ -14,7 +14,7 @@ const base = `https://github.com/${repo}/releases/download/v${site.version}`;
 if (site.published && ![site.sha256, site.vsixSha256].every((x) => /^[a-f0-9]{64}$/.test(x)))
   throw Error('Release checksums required');
 const install = site.published
-  ? `mise use -g "github:${repo}[bin_path=bin,prerelease=true,asset_pattern=${archive},checksum=sha256:${site.sha256}]@${site.version}"`
+  ? `mise use -g github:${repo}@${site.version}`
   : `version=${site.version}
 archive="$PWD/${archive}"
 shasum -a 256 -c "$archive.sha256" &&
@@ -46,7 +46,7 @@ for (const lang of ['en', 'ja']) {
       .replaceAll(
         '[[release]]',
         site.published
-          ? `[v${site.version}](https://github.com/${repo}/releases/tag/v${site.version})`
+          ? `[v${site.version}](https://github.com/${repo}/releases/tag/v${site.version}) · [${archive}](${base}/${archive}) · SHA-256 ${site.sha256}`
           : lang === 'en'
             ? 'Local build · unpublished'
             : 'ローカル版・未公開',
@@ -56,7 +56,7 @@ for (const lang of ['en', 'ja']) {
         site.published
           ? ''
           : lang === 'en'
-            ? '**This build is not published.** Start in the local `out/dist` folder with the verified SDK and checksum. See the local build instructions below to create them.'
+            ? '**This build is not published.** Start in the local `compiler/out/dist` folder with the verified SDK and checksum. See the local build instructions below to create them.'
             : '**このビルドは未公開です。** 検証済みの SDK と SHA-256 ファイルのあるローカルの out/dist で実行します。作成方法は下記のローカルビルド手順を参照してください。',
       )
       .replaceAll(

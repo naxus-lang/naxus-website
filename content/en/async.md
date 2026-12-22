@@ -17,4 +17,4 @@ class App {
 
 ## Wait for multiple results
 
-Use `Task.all` to await multiple tasks and destructure their results in input order. See the [timer example](https://github.com/naxus-lang/naxus-compiler/tree/main/examples/async-clock).
+Use `Task.all` to await multiple tasks and destructure their results in input order. See the [timer example](https://github.com/naxus-lang/naxus/tree/main/compiler/examples/async-clock).

@@ -3,7 +3,7 @@ Share an asynchronous PostgreSQL connection pool across HTTP requests.
 
 ## Prepare a test database
 
-Install libpq and make `pg_config` available on PATH. Use the [web-pg sample](https://github.com/naxus-lang/naxus-compiler/tree/main/examples/web-pg) in a compiler checkout. In `examples/web-pg` add a `naxus.toml` containing:
+Install libpq and make `pg_config` available on PATH. Use the [web-pg sample](https://github.com/naxus-lang/naxus/tree/main/compiler/examples/web-pg) in a compiler checkout. In `examples/web-pg` add a `naxus.toml` containing:
 
 ```toml
 name = "web-pg"

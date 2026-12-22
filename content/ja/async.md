@@ -17,4 +17,4 @@ class App {
 
 ## 複数の結果を待つ
 
-`Task.all` で複数のタスクを待ち、入力順に結果を分割代入できます。[タイマーの実例](https://github.com/naxus-lang/naxus-compiler/tree/main/examples/async-clock) も参照してください。
+`Task.all` で複数のタスクを待ち、入力順に結果を分割代入できます。[タイマーの実例](https://github.com/naxus-lang/naxus/tree/main/compiler/examples/async-clock) も参照してください。

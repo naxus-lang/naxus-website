@@ -13,4 +13,4 @@ For a method that only reads data, start with a shared reference. End conflictin
 
 ## Inspect a real example
 
-See [references](https://github.com/naxus-lang/naxus-compiler/tree/main/examples/references) for typed parameters and [allocators](https://github.com/naxus-lang/naxus-compiler/tree/main/examples/allocators) for scoped allocation.
+See [references](https://github.com/naxus-lang/naxus/tree/main/compiler/examples/references) for typed parameters and [allocators](https://github.com/naxus-lang/naxus/tree/main/compiler/examples/allocators) for scoped allocation.

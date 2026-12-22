@@ -65,7 +65,7 @@
       <button (click)="theme()" [attr.aria-label]="ja ? 'テーマ切り替え' : 'Toggle theme'">
         <nx-icon [name]="light() ? 'moon' : 'sun'" />
       </button>
-      <a class="gh" href="https://github.com/naxus-lang/naxus-compiler" aria-label="GitHub"
+      <a class="gh" href="https://github.com/naxus-lang/naxus" aria-label="GitHub"
         ><nx-icon name="github"
       /></a>
       <button class="hamburger" aria-label="Menu" (click)="open(panel() === 'menu' ? null : 'menu')">
@@ -224,10 +224,10 @@
 <footer>
   <div class="wrap">
     <ng-container *ngTemplateOutlet="brand" />
-    <a href="https://github.com/naxus-lang/naxus-compiler/blob/main/LICENSE">{{
+    <a href="https://github.com/naxus-lang/naxus/blob/main/LICENSE">{{
       ja ? 'ライセンス' : 'License'
     }}</a>
-    <a href="https://github.com/naxus-lang/naxus-compiler/issues"
+    <a href="https://github.com/naxus-lang/naxus/issues"
       >{{ ja ? '問題を報告' : 'Report an issue' }} <nx-icon name="external"
     /></a>
     <a href="https://github.com/naxus-lang">GitHub <nx-icon name="external" /></a>

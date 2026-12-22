@@ -54,7 +54,7 @@ for (const file of pages) {
 console.log('26 prerendered pages, language tags, titles, social cards and local links OK');
 
 if (site.published) {
-  const repo = 'naxus-lang/naxus-compiler';
+  const repo = 'naxus-lang/naxus';
   const tag = 'v' + site.version;
   const releases = `https://github.com/${repo}/releases`;
   const archive = `naxus-${site.version}-macos-arm64.tar.gz`;
@@ -62,8 +62,9 @@ if (site.published) {
     const page = (path) => readFileSync(join(dist, lang, path, 'index.html'), 'utf8');
     const start = page('docs/start');
     const command = start.match(/<pre[^>]*>[\s\S]*?<\/pre>/)?.[0].replace(/<[^>]+>/g, '');
-    assert(command?.includes(`github:${repo}[`), lang + ' mise backend');
-    assert(command.includes(`asset_pattern=${archive},checksum=sha256:${site.sha256}]@${site.version}`));
+    assert.equal(command?.trim(), `mise use -g github:${repo}@${site.version}`);
+    assert(page('releases').includes(site.sha256));
+    assert(page('releases').includes(archive));
     assert(start.includes(`href="${releases}/download/${tag}/naxus-${site.extension}.vsix"`));
     assert(start.includes(site.vsixSha256));
     assert(page('releases').includes(`href="${releases}/tag/${tag}"`));

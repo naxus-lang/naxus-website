@@ -13,4 +13,4 @@
 
 ## 実例を読む
 
-[参照のサンプル](https://github.com/naxus-lang/naxus-compiler/tree/main/examples/references) で引数の型を、[アロケータのサンプル](https://github.com/naxus-lang/naxus-compiler/tree/main/examples/allocators) でスコープに限定した割り当てを確認できます。
+[参照のサンプル](https://github.com/naxus-lang/naxus/tree/main/compiler/examples/references) で引数の型を、[アロケータのサンプル](https://github.com/naxus-lang/naxus/tree/main/compiler/examples/allocators) でスコープに限定した割り当てを確認できます。

@@ -7,11 +7,13 @@ You need [mise](https://mise.jdx.dev/) activated in your shell and Xcode Command
 
 [[help]]
 
-This command sets your **global** Naxus version. mise checks the SDK against the specified SHA-256 digest.
+This command sets your **global** Naxus version. See [Releases](/releases) for the SDK SHA-256 digest.
 
 ```sh
 [[install]]
 ```
+
+If you installed with `github:naxus-lang/naxus-compiler`, run `mise use -g --remove github:naxus-lang/naxus-compiler` once after the command above to remove the old global setting. The previous SDK stays installed.
 
 ## Run a project
 
@@ -39,4 +41,4 @@ Open the trusted project folder and a `.nx` file. Press F12 on `text` to navigat
 
 ## Build locally
 
-For contributors with matching compiler and LSP checkouts, follow the [SDK build instructions](https://github.com/naxus-lang/naxus-compiler#install-the-sdk-with-mise) and run `mise run check-release` from the compiler directory. This produces the SDK, the VSIX and both checksum files in `out/dist`.
+Follow the [SDK build instructions](https://github.com/naxus-lang/naxus#install-the-sdk-with-mise) and run `mise run check-release` from the repository root. This produces the SDK, the VSIX and both checksum files in `compiler/out/dist`.

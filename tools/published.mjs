@@ -11,10 +11,11 @@ assert.equal(site.published, true, 'A published SDK is required');
 assert.match(site.version, /^\d+\.\d+\.\d+-alpha\.\d+$/);
 assert.match(site.extension, /^\d+\.\d+\.\d+$/);
 for (const digest of [site.sha256, site.vsixSha256]) assert.match(digest, /^[a-f0-9]{64}$/);
-const repo = 'naxus-lang/naxus-compiler';
-const archive = `naxus-${site.version}-macos-arm64.tar.gz`;
-const tool = `github:${repo}[bin_path=bin,prerelease=true,asset_pattern=${archive},checksum=sha256:${site.sha256}]@${site.version}`;
-const vsix = `https://github.com/${repo}/releases/download/v${site.version}/naxus-${site.extension}.vsix`;
+const repo = 'naxus-lang/naxus';
+const tool = `github:${repo}@${site.version}`;
+const base = `https://github.com/${repo}/releases/download/v${site.version}`;
+const vsix = `${base}/naxus-${site.extension}.vsix`;
+const archive = `${base}/naxus-${site.version}-macos-arm64.tar.gz`;
 const mise = execFileSync('/usr/bin/which', ['mise'], { encoding: 'utf8' }).trim();
 const home = realpathSync(mkdtempSync(join(tmpdir(), 'naxus-published-')));
 const env = {
@@ -31,7 +32,7 @@ const get = (url) =>
   execFileSync('curl', ['-q', '-fsSL', '--proto', '=https', '--max-time', '60', url], {
     cwd: home,
     env,
-    maxBuffer: 10_000_000,
+    maxBuffer: 40_000_000,
   });
 const run = (...args) =>
   execFileSync(mise, args, { cwd: home, env, encoding: 'utf8', timeout: 180000 }).trim();
@@ -43,9 +44,12 @@ try {
       .match(/<pre[^>]*>([\s\S]*?)<\/pre>/)?.[1]
       .replace(/<[^>]+>/g, '')
       .trim();
-    assert.equal(install, `mise use -g "${tool}"`, url);
+    assert.equal(install, `mise use -g ${tool}`, url);
     assert(html.includes(`href="${vsix}"`) && html.includes(site.vsixSha256), url);
+    const releases = get(`https://naxus-lang.org${prefix}/releases`).toString();
+    assert(releases.includes(`href="${archive}"`) && releases.includes(site.sha256), url);
   }
+  assert.equal(createHash('sha256').update(get(archive)).digest('hex'), site.sha256);
   assert.equal(createHash('sha256').update(get(vsix)).digest('hex'), site.vsixSha256);
   run('use', '-g', tool);
   const nx = realpathSync(run('which', 'naxus'));

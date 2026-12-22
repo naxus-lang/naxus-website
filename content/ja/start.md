@@ -7,11 +7,13 @@ Apple Silicon Mac に SDK を導入し、最初のネイティブプログラム
 
 [[help]]
 
-次のコマンドは Naxus のバージョンを**グローバルに設定**します。mise が指定の SHA-256 で SDK を検証します。
+次のコマンドは Naxus のバージョンを**グローバルに設定**します。SDK の SHA-256 は[リリース](/releases)で確認できます。
 
 ```sh
 [[install]]
 ```
+
+以前の手順で `github:naxus-lang/naxus-compiler` を使っていた場合は、上のコマンドの後に一度だけ `mise use -g --remove github:naxus-lang/naxus-compiler` を実行すると、旧名のグローバル設定を外せます。インストール済みの旧版は残ります。
 
 ## プロジェクトを実行する
 
@@ -39,4 +41,4 @@ naxus run
 
 ## ローカルビルド
 
-開発者は対応する compiler と LSP を隣接させます。[SDK のビルド手順](https://github.com/naxus-lang/naxus-compiler/blob/main/README.ja.md) に従い、compiler で `mise run check-release` を実行すると、`out/dist` に SDK、VSIX、両方のチェックサムが生成されます。
+[SDK のビルド手順](https://github.com/naxus-lang/naxus/blob/main/README.ja.md) に従い、リポジトリのルートで `mise run check-release` を実行すると、`compiler/out/dist` に SDK、VSIX、両方のチェックサムが生成されます。
